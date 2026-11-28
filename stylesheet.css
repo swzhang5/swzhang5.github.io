@@ -1,131 +1,463 @@
-/* latin-ext */
-@font-face {
-  font-family: 'Lato';
-  font-style: italic;
-  font-weight: 400;
-  src: local('Lato Italic'), local('Lato-Italic'), url(https://fonts.gstatic.com/s/lato/v15/S6u8w4BMUTPHjxsAUi-qNiXg7eU0.woff2) format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+/* Design adapted from Jialing Wu's Academic Personal Website Template (MIT). */
+:root {
+  color-scheme: light;
+  --paper: #f8f4ec;
+  --warm: #f2ebde;
+  --rule: #ded4c0;
+  --ink: #1e180f;
+  --text: #3a3225;
+  --muted: #6b5f4f;
+  --red: #a33027;
+  --gold: #e1bf78;
+  --display: "Cormorant Garamond", Georgia, serif;
+  --body: "EB Garamond", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --gutter: clamp(1.125rem, 5vw, 3.5rem);
 }
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: italic;
-  font-weight: 400;
-  src: local('Lato Italic'), local('Lato-Italic'), url(https://fonts.gstatic.com/s/lato/v15/S6u8w4BMUTPHjxsAXC-qNiXg7Q.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+
+:lang(zh-CN) {
+  --display: "Songti SC", STSong, SimSun, "Noto Serif CJK SC", serif;
+  --body: "Songti SC", STSong, SimSun, "Noto Serif CJK SC", serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
 }
-/* latin-ext */
-@font-face {
-  font-family: 'Lato';
-  font-style: italic;
-  font-weight: 700;
-  src: local('Lato Bold Italic'), local('Lato-BoldItalic'), url(https://fonts.gstatic.com/s/lato/v15/S6u_w4BMUTPHjxsI5wq_FQftx9897sxZ.woff2) format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+
+*, *::before, *::after {
+  box-sizing: border-box;
 }
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: italic;
-  font-weight: 700;
-  src: local('Lato Bold Italic'), local('Lato-BoldItalic'), url(https://fonts.gstatic.com/s/lato/v15/S6u_w4BMUTPHjxsI5wq_Gwftx9897g.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 1.125rem/1.6 var(--body);
 }
-/* latin-ext */
-@font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 400;
-  src: local('Lato Regular'), local('Lato-Regular'), url(https://fonts.gstatic.com/s/lato/v15/S6uyw4BMUTPHjxAwXiWtFCfQ7A.woff2) format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+
+main {
+  flex: 1;
 }
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 400;
-  src: local('Lato Regular'), local('Lato-Regular'), url(https://fonts.gstatic.com/s/lato/v15/S6uyw4BMUTPHjx4wXiWtFCc.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+
+h1, h2, h3, p, figure {
+  margin: 0;
 }
-/* latin-ext */
-@font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 700;
-  src: local('Lato Bold'), local('Lato-Bold'), url(https://fonts.gstatic.com/s/lato/v15/S6u9w4BMUTPHh6UVSwaPGQ3q5d0N7w.woff2) format('woff2');
-  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Lato';
-  font-style: normal;
-  font-weight: 700;
-  src: local('Lato Bold'), local('Lato-Bold'), url(https://fonts.gstatic.com/s/lato/v15/S6u9w4BMUTPHh6UVSwiPGQ3q5d0.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+
+h1, h2, h3 {
+  color: var(--ink);
+  font: 600 1.75rem/1.12 var(--display);
 }
 
 a {
-  color: #1772d0;
-  text-decoration: none;
+  color: var(--red);
+  text-underline-offset: 0.18em;
 }
 
-a:focus,
 a:hover {
-  color: #f09228;
+  text-decoration-thickness: 0.13em;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  top: 1rem;
+  left: var(--gutter);
+  z-index: 2;
+  padding: 0.5rem 0.875rem;
+  background: var(--paper);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header {
+  border-top: 3px solid var(--red);
+  border-bottom: 1px solid var(--rule);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  min-height: 4.4rem;
+}
+
+.brand {
+  color: var(--ink);
+  font: 600 1.6rem/1.1 var(--display);
   text-decoration: none;
 }
 
-body,
-td,
-th,
-tr,
-p,
-a {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem clamp(0.75rem, 3vw, 1.75rem);
+  font: 500 0.875rem/1.5 var(--sans);
 }
 
-strong {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px;
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--muted);
+  text-decoration: none;
 }
 
-heading {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 22px;
+.site-nav a:hover,
+.site-nav [aria-current="page"],
+.site-nav .language {
+  color: var(--red);
 }
 
-papertitle {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 14px;
-  font-weight: 700
+.site-nav a:hover,
+.site-nav [aria-current="page"] {
+  text-decoration: underline;
 }
 
-name {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
-  font-size: 32px;
+.language {
+  border-inline-start: 1px solid var(--rule);
+  padding-inline-start: clamp(0.75rem, 3vw, 1.75rem);
 }
 
-.one {
-  width: 160px;
-  height: 160px;
-  position: relative;
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 17.5rem);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2rem, 5vw, 4rem);
 }
 
-.two {
-  width: 160px;
-  height: 160px;
-  position: absolute;
-  transition: opacity .2s ease-in-out;
-  -moz-transition: opacity .2s ease-in-out;
-  -webkit-transition: opacity .2s ease-in-out;
+.kicker,
+.news-date,
+.period {
+  font: 600 0.875rem/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
 }
 
-.fade {
-  transition: opacity .2s ease-in-out;
-  -moz-transition: opacity .2s ease-in-out;
-  -webkit-transition: opacity .2s ease-in-out;
+.kicker {
+  margin-bottom: 0.65rem;
+  color: var(--red);
+  letter-spacing: 0.075em;
 }
 
-span.highlight {
-  background-color: #ffffd0;
+.hero h1,
+.page-title {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  letter-spacing: -0.03em;
+}
+
+.hero h1::after,
+.page-title::after {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  margin-top: 1.1rem;
+  border-top: 2px solid var(--red);
+}
+
+.hero-bio {
+  max-width: 39rem;
+  margin-top: 1.35rem;
+}
+
+.contact-links,
+.paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.65rem;
+  margin-top: 1.3rem;
+  font: 500 0.875rem/1.4 var(--sans);
+}
+
+.contact-links a,
+.paper-links a {
+  border: 1px solid var(--rule);
+  padding: 0.55rem 0.8rem;
+  text-decoration: none;
+}
+
+.contact-links a:first-child {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.contact-links a:hover,
+.paper-links a:hover {
+  border-color: var(--red);
+  background: var(--red);
+  color: white;
+}
+
+.hero-photo {
+  display: block;
+  width: 100%;
+  padding: 0.4rem;
+  outline-offset: 3px;
+  border: 1px solid var(--rule);
+  background: var(--warm);
+}
+
+.hero-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 58% center;
+}
+
+.notice {
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  border-left: 3px solid var(--red);
+  padding: 1.25rem clamp(1rem, 3vw, 1.875rem);
+  background: var(--warm);
+}
+
+.notice h2 {
+  margin-bottom: 0.5rem;
+}
+
+.news-band {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.news-inner {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.34fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  padding-block: clamp(2rem, 5vw, 3.75rem);
+}
+
+.news-band h2 {
+  color: var(--paper);
+  font-size: clamp(2.1rem, 5vw, 3rem);
+}
+
+.news-list,
+.paper-list,
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-list li {
+  display: grid;
+  grid-template-columns: 6.75rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  border-bottom: 1px solid #514638;
+  padding: 0.55rem 0;
+}
+
+.news-list li:first-child {
+  padding-top: 0;
+}
+
+.news-list li:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+
+.news-date {
+  color: var(--gold);
+}
+
+.page-heading {
+  padding-block: clamp(2.5rem, 7vw, 5rem) clamp(1.75rem, 4vw, 3rem);
+}
+
+.content-page {
+  padding-bottom: clamp(2.75rem, 6vw, 5rem);
+}
+
+.paper-year {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  border-top: 1px solid var(--rule);
+  padding: 1.65rem 0 2.1rem;
+}
+
+.paper-year h2 {
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+
+.paper {
+  display: grid;
+  grid-template-columns: minmax(8rem, 25%) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem clamp(1rem, 3vw, 1.75rem);
+}
+
+.paper + .paper {
+  margin-top: 1.45rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.45rem;
+}
+
+.paper-figure {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  padding: 0.35rem;
+  background: var(--paper);
+  isolation: isolate;
+}
+
+/* Blend white pixels in figures and logos into the paper background. */
+.paper-figure img,
+.institution-logo {
+  mix-blend-mode: darken;
+}
+
+.paper-figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+}
+
+.paper h3 {
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  overflow-wrap: anywhere;
+}
+
+.paper-authors,
+.role {
+  margin-top: 0.35rem;
+}
+
+.venue,
+.period {
+  color: var(--muted);
+}
+
+.paper-links {
+  margin-top: 0.6rem;
+}
+
+.paper-links a {
+  padding: 0.35rem 0.65rem;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  border-top: 1px solid var(--rule);
+  padding: 1.35rem 0;
+}
+
+.period {
+  color: var(--red);
+}
+
+.timeline-item h2 {
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+}
+
+.location {
+  color: var(--muted);
+}
+
+.institution-logo {
+  justify-self: end;
+  width: 4.5rem;
+  height: 3.25rem;
+  object-fit: contain;
+}
+
+.site-footer {
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font: 0.875rem/1.5 var(--sans);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1.25rem;
+  padding-block: 1.1rem;
+}
+
+@media (max-width: 47rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(8rem, 30%);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .news-inner,
+  .paper-year {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .timeline-item {
+    grid-template-columns: minmax(0, 1fr) 3.5rem;
+  }
+
+  .period {
+    grid-column: 1 / -1;
+  }
+
+  .institution-logo {
+    width: 3.5rem;
+  }
+}
+
+@media (max-width: 34rem) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding-top: 0.9rem;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-photo {
+    width: min(65%, 13rem);
+  }
+
+  .news-list li,
+  .paper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .paper-figure {
+    max-width: 17rem;
+  }
 }
